@@ -132,4 +132,3 @@ npm run check:bundle-budget
 
 ## Project note
 
-This repository is private/internal by default.
