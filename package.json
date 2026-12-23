@@ -11,7 +11,7 @@
     "check:bundle-budget": "tsx scripts/bundle-budget-check.ts",
     "test:unit": "vitest run",
     "test:unit:coverage": "vitest run --coverage",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint . --ext .ts,.tsx,.js,.jsx",
     "type-check": "tsc --noEmit",
@@ -61,13 +61,13 @@
     "@types/node": "^20",
     "@types/react": "^18.3.28",
     "@types/react-dom": "^18.3.7",
-    "@vitest/coverage-v8": "^2.1.8",
+    "@vitest/coverage-v8": "^4.1.0",
     "eslint": "^9.0.0",
     "eslint-config-next": "^16.2.6",
     "tailwindcss": "^4",
     "tsx": "^4.21.0",
     "typescript": "^5",
-    "vitest": "^2.1.8"
+    "vitest": "^4.1.0"
   },
   "overrides": {
     "d3-color": "^3.1.0"
