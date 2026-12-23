@@ -4,7 +4,8 @@ import { canAccess, readAuthContext } from '@/lib/server/auth'
 
 export const runtime = 'nodejs'
 
-export async function GET(req: NextRequest, { params }: { params: { token: string } }) {
+export async function GET(req: NextRequest, props: { params: Promise<{ token: string }> }) {
+  const params = await props.params
   const auth = readAuthContext(req)
   if (!auth || !canAccess(auth.role, 'dataset:read')) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

@@ -12,8 +12,9 @@ export const runtime = 'nodejs'
 
 export async function POST(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  props: { params: Promise<{ id: string }> }
 ) {
+  const params = await props.params
   const csrfError = enforceCsrf(req)
   if (csrfError) return csrfError
 

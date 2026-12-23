@@ -12,8 +12,9 @@ function resolveProvider(input: string): 'google' | 'microsoft' | null {
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: { provider: string } }
+  props: { params: Promise<{ provider: string }> }
 ) {
+  const params = await props.params
   const provider = resolveProvider(params.provider)
   if (!provider) {
     return NextResponse.json({ error: 'Unsupported provider' }, { status: 400 })

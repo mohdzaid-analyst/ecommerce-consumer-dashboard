@@ -6,8 +6,9 @@ export const runtime = 'nodejs'
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  props: { params: Promise<{ id: string }> }
 ) {
+  const params = await props.params
   const auth = readAuthContext(req)
   if (!auth || !canAccess(auth.role, 'dataset:read')) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

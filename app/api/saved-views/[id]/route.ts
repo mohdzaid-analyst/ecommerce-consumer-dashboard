@@ -5,7 +5,8 @@ import { enforceCsrf } from '@/lib/server/security'
 
 export const runtime = 'nodejs'
 
-export async function PATCH(req: NextRequest, { params }: { params: { id: string } }) {
+export async function PATCH(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params
   const csrfError = enforceCsrf(req)
   if (csrfError) return csrfError
 
@@ -60,7 +61,8 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
   return NextResponse.json({ view: updated })
 }
 
-export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params
   const csrfError = enforceCsrf(req)
   if (csrfError) return csrfError
 

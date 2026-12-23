@@ -5,7 +5,8 @@ import { enforceCsrf } from '@/lib/server/security'
 
 export const runtime = 'nodejs'
 
-export async function POST(req: NextRequest, { params }: { params: { id: string } }) {
+export async function POST(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params
   const csrfError = enforceCsrf(req)
   if (csrfError) return csrfError
 
