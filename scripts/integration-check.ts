@@ -171,7 +171,7 @@ async function main() {
         method: 'POST',
         headers: { cookie: `access_token=${accessTokenA}` },
       }),
-      { params: { id: connectorBData.connector.id } }
+      { params: Promise.resolve({ id: connectorBData.connector.id }) }
     )
     assert.equal(crossSync.status, 404, 'tenant isolation failed: A can sync B connector')
 
